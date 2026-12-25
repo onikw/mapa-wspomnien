@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' blob: data: https://*.googleusercontent.com; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f4a5c">
+<title>Mapa wspomnień</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg id="map" role="img" aria-label="Mapa świata. Miejsca znajdziesz też przez wyszukiwarkę."></svg>
+
+<header>
+  <div class="brand">
+    <h1>Mapa wspomnień</h1>
+    <p id="stats" aria-live="polite"></p>
+  </div>
+  <div class="search">
+    <input id="search" type="search" placeholder="Znajdź kraj lub stan" aria-label="Znajdź kraj lub stan" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <div id="account"></div>
+</header>
+
+<nav aria-label="Widok mapy">
+  <button id="world">Świat</button>
+  <button id="usa">Stany USA</button>
+  <button id="plus" aria-label="Przybliż">+</button>
+  <button id="minus" aria-label="Oddal">−</button>
+</nav>
+
+<aside id="panel" aria-label="Wybrane miejsce" hidden></aside>
+<dialog id="dialog"></dialog>
+<dialog id="viewer" aria-label="Zdjęcie"></dialog>
+<div id="toast" role="status"></div>
+
+<noscript>Mapa wymaga włączonego JavaScriptu.</noscript>
+<script src="vendor/d3.min.js" defer></script>
+<script src="vendor/topojson-client.min.js" defer></script>
+<script src="js/app.js" type="module"></script>
+</body>
+</html>
